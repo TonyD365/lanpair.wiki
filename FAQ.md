@@ -17,8 +17,10 @@ visible.
 Seal it once per recipient: each envelope is encrypted to and bound to one device.
 
 **What happens if a device is lost or stolen?**
-Remove it on every peer with `opener.remove_peer(device_id)`. Its seed can decrypt messages
-sent *to* it that someone recorded, but nothing new is accepted from it.
+Unpair it on every peer (`host.unpair(device_id)`, or `opener.remove_peer(device_id)`), so
+nothing new is accepted from it. With `Host` / `Device` 1.3+, its seed can't decrypt messages
+someone recorded earlier (forward secrecy), except those of its last ~20 minutes if it was
+taken while running. Before 1.3, or with the bare building blocks and no session keys, it can.
 
 **What if the clocks are wrong?**
 Messages more than 30 s off are refused. Keep NTP on, or pass a larger `max_skew` (which

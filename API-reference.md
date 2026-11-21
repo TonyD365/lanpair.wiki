@@ -64,8 +64,10 @@ Another device's public keys. Frozen, hashable, safe to share and store.
 | `.verify(data, signature) -> bool` | Ed25519 verification |
 
 ### `Sealer(identity, clock=time.time)`
-`.seal(recipient: PublicIdentity, body) -> bytes`: encrypts and signs `body` (any JSON value)
-for `recipient`. Thread-safe; one sealer serves every recipient.
+`.seal(recipient: PublicIdentity, body, *, box_key=None) -> bytes`: encrypts and signs `body`
+(any JSON value) for `recipient`. Thread-safe; one sealer serves every recipient. With
+`box_key=` (1.3+), the body is encrypted to that X25519 public key, the recipient's current
+session key, instead of its long-term key: see *Forward secrecy* in [[How it works]].
 
 ### `Opener(me, peers={}, clock=time.time, max_skew=30.0, max_size=1 MiB, store=MemorySeqStore())`
 Verifies and decrypts messages for `me: Identity`.
@@ -75,6 +77,9 @@ Verifies and decrypts messages for `me: Identity`.
 | `.add_peer(peer: PublicIdentity)` | Trust messages from `peer` |
 | `.remove_peer(device_id)` | Stop trusting it and forget its sequence number |
 | `.open(raw: bytes) -> (PublicIdentity, body)` | Or `EnvelopeError`; see [[How it works]] |
+| `.open_detailed(raw) -> Opened(sender, body, session_key)` | 1.3+. Also says which session key decrypted it (`None`: the long-term key) |
+| `.add_session_key(key: X25519PrivateKey) -> bytes` | 1.3+. Also accept messages encrypted to this key; returns its public key. Keep it in memory only |
+| `.remove_session_key(public)` | 1.3+. Forget it: messages sealed to it can no longer be opened |
 
 ### `EnvelopeError`
 The only exception `Opener.open` raises for bad input. `str(e)` is one of the reasons in

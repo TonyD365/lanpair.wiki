@@ -15,7 +15,9 @@ Every change reaches `main` through a reviewed pull request with green CI. A rel
    It installs from PyPI into four fresh virtual environments and must print `ALL PASSED`.
    (Right after upload, pip's index can lag a few minutes.)
 4. **Final PR:** `version = "X.Y.Z"`, CHANGELOG date. Merge, create release `vX.Y.Z` (latest),
-   approve the deployment, and check `pip install lanpair` gets it.
+   approve the deployment, and check `pip install lanpair` gets it. The release then carries
+   the wheel, the sdist and signed build provenance; check it with
+   `gh attestation verify lanpair-X.Y.Z-py3-none-any.whl -R TonyD365/lanpair`.
 5. **Security fixes:** fix in a private security advisory (temporary private fork), release,
    then publish the advisory with the patched version so Dependabot alerts users.
 

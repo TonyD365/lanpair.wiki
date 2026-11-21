@@ -74,7 +74,27 @@ from an unknown sender reaches signature verification.
   everything stamped earlier than 30 s after it started. Anything recorded before the
   restart is therefore refused, at the cost of 30 s of deafness after each start.
 
+## Forward secrecy (1.3+)
+
+Without it, someone who records your traffic and **later** steals a device's seed could
+decrypt everything that was sent to that device. `Host` and `Device` prevent that:
+
+1. Each node holds X25519 **session keys in memory only**, never on disk or in the key store.
+2. It tells each peer its current session public key inside signed, encrypted control
+   messages: `hello` when it starts, `paired` when pairing, `key` when the key changes.
+3. Peers encrypt to that session key instead of the long-term key. The envelope format is
+   the same; the receiver tries its session keys, then its long-term key.
+4. A new session key starts every **10 minutes**; the previous one is kept for one more
+   period and then deleted. Messages sealed to a deleted key can't be decrypted again, not
+   even with the seed. If someone takes the *running* device, at most the last ~20 minutes
+   are exposed.
+5. If a message arrives sealed to a key the receiver no longer has (it restarted, or missed a
+   `key` message), the receiver replies with its new key and that message's sequence number,
+   and the sender seals the message again to the new key. Nothing is lost or delivered twice.
+
+Peers on lanpair 1.2 or older never announce session keys and keep getting the long-term key.
+With the building blocks, use `Opener.add_session_key()` and `Sealer.seal(..., box_key=...)`.
+
 ## What lanpair does not hide
 
-Who talks to whom, when, and how much. And there is no forward secrecy against a later theft
-of the **receiver's** seed: whoever steals it can decrypt messages they recorded earlier.
+Who talks to whom, when, and how much.
