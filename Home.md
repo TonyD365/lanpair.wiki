@@ -21,7 +21,7 @@ for msg in host.messages(): ...             dev.send({"type": "checkout"})
 |---|---|
 | [[Quick start]] | Two devices talking securely in five minutes |
 | [[Host and Device]] | The high-level API: pairing by QR code, storage, options, restarts |
-| [Recipe: commands over UDP](UDP-recipe) | A complete desk → room example you can run |
+| [Recipe: commands over UDP](https://github.com/TonyD365/lanpair/wiki/UDP-recipe) | A complete desk → room example you can run |
 | [[How it works]] | The envelope, the cryptography, and the order of checks |
 | [[API reference]] | Every public class and function |
 | [[Troubleshooting]] | What each `EnvelopeError` means; discovery and key store problems |
