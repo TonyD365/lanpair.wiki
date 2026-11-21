@@ -1,1 +1,30 @@
-Welcome to the lanpair wiki!
+# lanpair wiki
+
+**lanpair** lets devices on the same network pair once and then exchange messages that are
+encrypted to the recipient, signed by the sender, and checked for replay before your code
+sees them.
+
+```bash
+pip install "lanpair[keyring,discovery]"
+```
+
+## Start here
+
+| Page | For |
+|---|---|
+| [[Quick start]] | Two devices talking securely in five minutes |
+| [[Recipe: commands over UDP|UDP recipe]] | A complete desk → room example you can run |
+| [[How it works]] | The envelope, the cryptography, and the order of checks |
+| [[API reference]] | Every public class and function |
+| [[Troubleshooting]] | What each `EnvelopeError` means; discovery and key store problems |
+| [[FAQ]] | Common questions |
+| [[Roadmap]] | What is done and what comes next |
+
+For contributors and maintainers: [[Releasing]].
+
+## Links
+
+- Source and issues: https://github.com/TonyD365/lanpair
+- Package: https://pypi.org/project/lanpair/
+- Design and threat model: [docs/design.md](https://github.com/TonyD365/lanpair/blob/main/docs/design.md)
+- Report a vulnerability privately: [SECURITY.md](https://github.com/TonyD365/lanpair/blob/main/SECURITY.md)
