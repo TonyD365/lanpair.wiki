@@ -59,7 +59,7 @@ sender, body = inbox.open(wire)                    # or EnvelopeError
 ```
 
 lanpair does not open sockets for messages: send the bytes over UDP, TCP, WebSocket, a
-serial line, anything. [[Recipe: commands over UDP|UDP recipe]] shows a complete example.
+serial line, anything. [Recipe: commands over UDP](UDP-recipe) shows a complete example.
 
 ## 5. Find devices instead of hard-coding addresses
 
