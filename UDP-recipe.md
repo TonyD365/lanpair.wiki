@@ -1,5 +1,8 @@
 # Recipe: commands over UDP
 
+> Since 1.1, [[Host and Device]] does all of this, plus QR pairing, for you. This recipe
+> shows the building blocks underneath, for when you need your own transport.
+
 A desk PC sends commands to a room PC. The room listens on UDP and announces itself with mDNS;
 the desk finds it by device id. Tested with lanpair 1.0.0 on macOS over a real LAN address.
 

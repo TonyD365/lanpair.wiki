@@ -3,6 +3,19 @@
 The full threat model is in [docs/design.md](https://github.com/TonyD365/lanpair/blob/main/docs/design.md).
 This page explains what happens to one message.
 
+## Pairing (QR code)
+
+1. The host makes an offer: its public identity (64 bytes), its address, a 128-bit random
+   secret and an expiry, as `lanpair://pair?...`, shown as a QR code. Scanning it is the
+   trust step: nobody on the network can change what is on the host's screen.
+2. The device sends `{"id": <its public identity>, "env": <envelope>}` to that address. The
+   envelope is sealed to the host's key; its encrypted body holds the secret.
+3. The host checks the envelope's signature against the identity in `id`, all the usual
+   envelope checks, and then the secret in constant time. One device per offer; expiry;
+   locked after 5 wrong answers; replayed requests refused.
+4. The host stores the device and replies with a sealed confirmation. Both now treat each
+   other as paired peers.
+
 ## Keys
 
 Every device has one 32-byte **seed**. From it lanpair derives:

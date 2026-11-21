@@ -38,3 +38,20 @@ receive loop.
   `PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring`.
 - **macOS asks for permission** the first time Python reads the Keychain item: choose
   *Always Allow*.
+
+## Pairing
+
+| Error | What to do |
+|---|---|
+| `this pairing offer has expired` | Make a new offer (`host.pairing_offer()`); default lifetime 5 minutes |
+| `the host did not confirm the pairing` | The device can't reach the address in the code: same network? Firewall allows the host's UDP port (fix it with `Host(port=...)`)? Is the host running? |
+| offer refused as `used or locked` (host side) | Each offer pairs one device and locks after 5 wrong answers: make a new one |
+| `this offer is for app 'x'` | Host and device must use the same `app=` |
+| `call start() before pair()` | Start the device first, or use `with Device(...) as dev:` |
+
+## Messages don't arrive
+
+- `node.dropped` counts refused datagrams; if it grows, see the `EnvelopeError` reasons above.
+- Firewalls: allow the node's UDP port (it is saved in `node.json`; pass `port=` to fix it).
+- Bodies over about 6 KB raise `ValueError` before sending; UDP may lose packets, so retry
+  what matters.

@@ -7,9 +7,10 @@
 | Keys in the OS key store | ✅ 1.0 |
 | mDNS discovery | ✅ 1.0 |
 | Size and nesting limits, fuzzing, e2e attacker test | ✅ 1.0 |
-| QR code pairing | next |
-| 6-digit code pairing with a PAKE (SPAKE2 / CPace) | planned |
-| `Host` / `Device` high-level API (transport, discovery, pairing in one) | planned |
+| QR code pairing | ✅ 1.1 |
+| 6-digit code pairing with a PAKE (SPAKE2 / CPace) | next |
+| TCP transport for large messages | planned |
+| `Host` / `Device` high-level API (transport, discovery, pairing in one) | ✅ 1.1 |
 | Forward secrecy for long-lived sessions | considering |
 | External security review | wanted |
 

@@ -1,5 +1,9 @@
 # Quick start
 
+> **Easiest:** [[Host and Device]] does pairing (by QR code), transport, discovery and
+> storage in a few lines. This page shows the building blocks underneath, for when you
+> want your own transport or pairing flow.
+
 ## 1. Install
 
 ```bash

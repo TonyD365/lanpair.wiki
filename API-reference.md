@@ -2,7 +2,43 @@
 
 Everything below is stable within 1.x. Names starting with `_` are private.
 
-## `lanpair`
+## `lanpair`: high level (1.1+)
+
+### `Host(name, *, app="lanpair", port=0, state_dir=None, identity=None, announce=True, bind="0.0.0.0")`
+Shows pairing offers; many devices pair with it. See [[Host and Device]].
+
+| Member | |
+|---|---|
+| `.start()` / `.close()` / `with Host(...) as host:` | Start receiving and announcing; stop |
+| `.pairing_offer(*, ttl=300, max_attempts=5, address=None) -> PairingOffer` | New one-time offer; cancels the previous one |
+| `.wait_for_pairing(timeout=None) -> PeerInfo \| None` | The next device that pairs |
+| `.devices -> list[PeerInfo]` | Paired devices |
+| `.send(device_id, body)` | To one device; `LookupError` if not paired, `ValueError` if too large |
+| `.receive(timeout=None) -> Message \| None` / `.messages()` | Verified messages |
+| `.unpair(device_id)` | Forget a device |
+| `.device_id`, `.port`, `.dropped` | Own id, UDP port, refused datagrams so far |
+
+### `Device(name, ...)` (same options)
+| Member | |
+|---|---|
+| `.pair(offer: str \| PairingOffer, *, timeout=10) -> PeerInfo` | Pair with a scanned offer; `PairingError` if refused |
+| `.host -> PeerInfo \| None` | The paired host |
+| `.send(body)` | To the host |
+| `.receive()`, `.messages()`, `.unpair()`, `.start()`, `.close()` | As for `Host` |
+
+### `Message(sender: PeerInfo, body)` and `PeerInfo(device_id, name, identity, address)`
+
+### `PairingOffer`
+| Member | |
+|---|---|
+| `.to_uri() -> str` / `PairingOffer.from_uri(text)` | The `lanpair://pair?...` text in the QR code |
+| `.qr()` / `.print_qr()` | QR code object (segno) / print it in the terminal; needs `lanpair[qr]` |
+| `.host`, `.name`, `.address`, `.expires`, `.app`, `.expired()` | |
+
+`PairingError`: an invalid, expired or used offer, or a refused pairing.
+`lanpair.pairing.PairingSession` and `make_request` let you pair over your own transport.
+
+## `lanpair`: building blocks
 
 ### `Identity`
 This device's keys. The private keys never leave the process; `repr()` shows only the

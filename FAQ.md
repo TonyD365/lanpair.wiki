@@ -6,7 +6,8 @@ certificates, plus a connection-oriented transport. lanpair works on single mess
 any transport, binds each message to a recipient, and handles replay across restarts.
 
 **Does lanpair open network connections?**
-Only discovery does (mDNS). Messages are bytes you send yourself.
+`Host` and `Device` do: one UDP port each, plus mDNS. The lower-level `Sealer` / `Opener`
+don't: their messages are bytes you send yourself.
 
 **Is the body encrypted?**
 Yes, to the recipient only (X25519 + ChaCha20-Poly1305). Metadata (who, when, how much) is
