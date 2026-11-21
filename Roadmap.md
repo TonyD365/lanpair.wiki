@@ -9,7 +9,7 @@
 | Size and nesting limits, fuzzing, e2e attacker test | ✅ 1.0 |
 | QR code pairing | ✅ 1.1 |
 | 6-digit code pairing with a PAKE (SPAKE2 / CPace) | next |
-| TCP transport for large messages | planned |
+| TCP transport for large messages (up to 1 MiB) | ✅ 1.2 |
 | `Host` / `Device` high-level API (transport, discovery, pairing in one) | ✅ 1.1 |
 | Forward secrecy for long-lived sessions | considering |
 | External security review | wanted |

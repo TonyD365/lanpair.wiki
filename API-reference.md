@@ -13,10 +13,10 @@ Shows pairing offers; many devices pair with it. See [[Host and Device]].
 | `.pairing_offer(*, ttl=300, max_attempts=5, address=None) -> PairingOffer` | New one-time offer; cancels the previous one |
 | `.wait_for_pairing(timeout=None) -> PeerInfo \| None` | The next device that pairs |
 | `.devices -> list[PeerInfo]` | Paired devices |
-| `.send(device_id, body)` | To one device; `LookupError` if not paired, `ValueError` if too large |
+| `.send(device_id, body)` | To one device, up to 1 MiB (TCP above ~6 KB, 1.2+); `LookupError` if not paired, `ValueError` if too large, `OSError` if a large message can't be delivered |
 | `.receive(timeout=None) -> Message \| None` / `.messages()` | Verified messages |
 | `.unpair(device_id)` | Forget a device |
-| `.device_id`, `.port`, `.dropped` | Own id, UDP port, refused datagrams so far |
+| `.device_id`, `.port`, `.dropped` | Own id, port (UDP and TCP), refused messages so far |
 
 ### `Device(name, ...)` (same options)
 | Member | |

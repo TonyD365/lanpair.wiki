@@ -97,7 +97,9 @@ a key store.
 
 ## Limits
 
-- One UDP datagram per message: keep bodies under about 6 KB (`ValueError` otherwise).
+- Messages up to 1 MiB (1.2+; `ValueError` above). Small ones go by UDP; ones over about
+  6 KB go over a short TCP connection to the same port number, so allow both UDP and TCP
+  on that port in a firewall. (1.1 had a limit of about 6 KB.)
 - Delivery is not guaranteed (UDP): if a reply matters, send one and retry on timeout.
 
 ## Managing devices

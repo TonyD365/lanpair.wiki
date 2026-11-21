@@ -52,6 +52,8 @@ receive loop.
 ## Messages don't arrive
 
 - `node.dropped` counts refused datagrams; if it grows, see the `EnvelopeError` reasons above.
-- Firewalls: allow the node's UDP port (it is saved in `node.json`; pass `port=` to fix it).
-- Bodies over about 6 KB raise `ValueError` before sending; UDP may lose packets, so retry
-  what matters.
+- Firewalls: allow the node's port for UDP and, from 1.2, TCP (the same number; it is saved
+  in `node.json`; pass `port=` to fix it).
+- Bodies over 1 MiB raise `ValueError`. Up to 1.1, the limit was about 6 KB; upgrade to 1.2
+  for larger ones. UDP may lose small messages, so retry what matters; a large message
+  that can't be delivered raises `OSError`.
