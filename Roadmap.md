@@ -13,6 +13,7 @@
 | `Host` / `Device` high-level API (transport, discovery, pairing in one) | ✅ 1.1 |
 | Forward secrecy (session keys, replaced every 10 minutes) | ✅ 1.3 |
 | Signed build provenance on releases | ✅ 1.3 |
+| Reliable delivery, request/reply, broadcast, asyncio, optional pairing codes | ✅ 1.4 |
 | External security review | wanted |
 
 Ideas and help are welcome in [issues](https://github.com/TonyD365/lanpair/issues) and

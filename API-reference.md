@@ -38,6 +38,11 @@ Shows pairing offers; many devices pair with it. See [[Host and Device]].
 `PairingError`: an invalid, expired or used offer, or a refused pairing.
 `lanpair.pairing.PairingSession` and `make_request` let you pair over your own transport.
 
+### Delivery and asyncio (1.4+)
+`send(..., ack=False, timeout=5, retries=3)`, `request(...)`, `reply(message, body)`,
+`Host.broadcast(body, ack=False, timeout=5, retries=3)`, `DeliveryError`, `Request`,
+`pairing_code(offer, device)`, `AsyncHost` and `AsyncDevice`.
+
 ## `lanpair`: building blocks
 
 ### `Identity`

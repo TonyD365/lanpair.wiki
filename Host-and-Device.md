@@ -102,6 +102,25 @@ a key store.
   on that port in a firewall. (1.1 had a limit of about 6 KB.)
 - Delivery is not guaranteed (UDP): if a reply matters, send one and retry on timeout.
 
+## Reliable delivery, requests and broadcast (1.4+)
+
+```python
+host.send(device_id, {"type": "close"}, ack=True)        # retries, delivered once
+state = host.request(device_id, {"type": "status"})      # waits for reply()
+results = host.broadcast({"type": "closing"}, ack=True)  # {device_id: bool}
+
+msg = dev.receive()
+dev.reply(msg, {"state": "open"})
+```
+
+`ack=True` and `request()` raise `DeliveryError` on timeout and need both peers on 1.4+.
+For asyncio, use `AsyncHost` and `AsyncDevice`.
+
+## Optional pairing code (1.4+)
+
+Pass `confirm=` to `host.pairing_offer()` and/or `dev.pair()`. The function receives the same
+short code on both sides, and pairing stops unless it returns `True`.
+
 ## Managing devices
 
 ```python
