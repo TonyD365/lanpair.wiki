@@ -1,5 +1,9 @@
 # Quick start
 
+> **No code at all (1.5.0rc1+):** `pip install --pre "lanpair[all]"`, then run `lanpair host`
+> on one machine and `lanpair join` with the link or 6-digit code it shows on the other. See
+> [[Host and Device#the-lanpair-command-150rc1]].
+
 > **Easiest:** [[Host and Device]] does pairing (by QR code), transport, discovery and
 > storage in a few lines. This page shows the building blocks underneath, for when you
 > want your own transport or pairing flow.
@@ -42,7 +46,8 @@ text = base64.b64encode(me.public.to_bytes()).decode()   # show this as a QR cod
 peer = PublicIdentity.from_bytes(base64.b64decode(text))
 ```
 
-Built-in QR and 6-digit-code pairing are on the [[Roadmap]].
+[[Host and Device]] does this for you, by QR code or (1.5.0rc1+, experimental) by a
+6-digit code.
 
 ## 4. Send and receive
 

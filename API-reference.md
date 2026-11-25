@@ -22,6 +22,7 @@ Shows pairing offers; many devices pair with it. See [[Host and Device]].
 | Member | |
 |---|---|
 | `.pair(offer: str \| PairingOffer, *, timeout=10) -> PeerInfo` | Pair with a scanned offer; `PairingError` if refused |
+| `.pair_with_code(code, *, address=None, timeout=10) -> PeerInfo` | 1.5.0rc1+, experimental: pair with the host's 6-digit code; mDNS unless `address` |
 | `.host -> PeerInfo \| None` | The paired host |
 | `.send(body)` | To the host |
 | `.receive()`, `.messages()`, `.unpair()`, `.start()`, `.close()` | As for `Host` |
@@ -34,6 +35,7 @@ Shows pairing offers; many devices pair with it. See [[Host and Device]].
 | `.to_uri() -> str` / `PairingOffer.from_uri(text)` | The `lanpair://pair?...` text in the QR code |
 | `.qr()` / `.print_qr()` | QR code object (segno) / print it in the terminal; needs `lanpair[qr]` |
 | `.host`, `.name`, `.address`, `.expires`, `.app`, `.expired()` | |
+| `.code` | 1.5.0rc1+: the 6-digit code for this offer (host side; not in the QR code) |
 
 `PairingError`: an invalid, expired or used offer, or a refused pairing.
 `lanpair.pairing.PairingSession` and `make_request` let you pair over your own transport.
@@ -42,6 +44,11 @@ Shows pairing offers; many devices pair with it. See [[Host and Device]].
 `send(..., ack=False, timeout=5, retries=3)`, `request(...)`, `reply(message, body)`,
 `Host.broadcast(body, ack=False, timeout=5, retries=3)`, `DeliveryError`, `Request`,
 `pairing_code(offer, device)`, `AsyncHost` and `AsyncDevice`.
+
+### `lanpair.codepair` and `lanpair.cpace` (1.5.0rc1+, experimental)
+`CodeSession` (host) and `CodeAttempt` (device) run 6-digit code pairing over your own
+transport; `lanpair.cpace` is CPace with X25519 and SHA-512, checked against the draft's
+test vectors.
 
 ## `lanpair`: building blocks
 

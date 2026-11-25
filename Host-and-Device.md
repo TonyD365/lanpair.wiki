@@ -121,6 +121,38 @@ For asyncio, use `AsyncHost` and `AsyncDevice`.
 Pass `confirm=` to `host.pairing_offer()` and/or `dev.pair()`. The function receives the same
 short code on both sides, and pairing stops unless it returns `True`.
 
+## Pairing with a 6-digit code (1.5.0rc1+, experimental)
+
+For a device that cannot scan a QR code:
+
+```python
+offer = host.pairing_offer()
+print(offer.code)                       # on the host, e.g. "482913"
+dev.pair_with_code("482913")            # on the device: finds the host with mDNS
+dev.pair_with_code("482913", address="192.168.1.10:8765")   # or at a known address
+```
+
+The code keys CPace (draft-irtf-cfrg-cpace-21), so someone on the network can test one
+guess per try. The host allows 5 tries, for 5 minutes, and one device per offer, shared
+with the QR code: whichever is used first closes the other. A wrong code raises
+`PairingError`. **It has not had an external review yet**: prefer the QR code where a
+mistake would be costly.
+
+## The `lanpair` command (1.5.0rc1+)
+
+Try pairing and messaging between two machines without writing code:
+
+```bash
+lanpair host                    # shows a pairing link, a QR code and a 6-digit code
+lanpair join 'lanpair://pair?…' # the link, once; or: lanpair join 482913
+```
+
+Both then print what arrives, and each line you type is sent. `lanpair send "text"` sends
+one message from a paired device, `--json` sends JSON, and `lanpair devices` and
+`lanpair forget NAME` list and unpair devices. Text from the network is printed without
+terminal control sequences. The command keeps its own state under the app name
+`lanpair-cli`.
+
 ## Managing devices
 
 ```python
